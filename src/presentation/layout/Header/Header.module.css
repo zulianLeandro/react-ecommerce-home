@@ -1,0 +1,133 @@
+.header {
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  position: sticky; /* Mantém o menu no topo ao rolar a página */
+  top: 0;
+  z-index: 100;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: var(--spacing-xl);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.searchContainer {
+  flex: 1;
+  max-width: 500px;
+  display: flex;
+  height: 40px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-right: none;
+  border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+  outline: none;
+  font-family: inherit;
+}
+
+.searchInput:focus {
+  border-color: var(--color-primary);
+}
+
+.searchButton {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0 var(--spacing-lg);
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 4px;
+}
+
+.iconButton:hover {
+  color: var(--color-primary);
+}
+
+.cartBadge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  background-color: var(--color-text-dark);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Menu de Categorias (Nav) */
+.navBar {
+  border-top: 1px solid var(--color-border);
+}
+
+.navList {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xl);
+  list-style: none;
+  padding: var(--spacing-sm) var(--spacing-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navItem {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  cursor: pointer;
+}
+
+.navItem:hover {
+  color: var(--color-primary);
+}
+
+/* Responsividade Básica do Header */
+@media (max-width: 768px) {
+  .topBar {
+    flex-wrap: wrap;
+    padding: var(--spacing-md);
+  }
+  .searchContainer {
+    order: 3;
+    max-width: 100%;
+    margin-top: var(--spacing-sm);
+  }
+  .navBar {
+    display: none; /* Esconde o menu de texto no mobile, exigiria um Menu Hamburguer completo depois */
+  }
+}

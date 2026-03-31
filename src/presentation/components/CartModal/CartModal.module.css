@@ -1,0 +1,169 @@
+/* Estilos com escopo isolado para o modal lateral do carrinho */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+.modal {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--color-background);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+  transform: translateX(100%);
+  animation: slideIn 0.3s forwards ease-out;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+}
+
+.title span {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text-light);
+}
+
+.closeButton {
+  background: none;
+  font-size: 1.5rem;
+  color: var(--color-text-dark);
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.cartItem {
+  display: flex;
+  gap: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--spacing-md);
+}
+
+.itemImage {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+}
+
+.itemDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.itemName {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-text-dark);
+  margin-bottom: 4px;
+}
+
+.itemPrice {
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: auto;
+}
+
+.removeButton {
+  align-self: flex-start;
+  background: none;
+  color: #dc3545;
+  font-size: 0.75rem;
+  margin-top: var(--spacing-sm);
+  text-decoration: underline;
+}
+
+.footer {
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  background-color: #f9f9f9;
+}
+
+.subtotalLine {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text-dark);
+}
+
+.subtotalValue {
+  color: var(--color-primary);
+}
+
+.checkoutButton, .continueButton {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--border-radius-sm);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.checkoutButton {
+  background-color: var(--color-primary);
+  color: white;
+  margin-bottom: var(--spacing-sm);
+}
+
+.checkoutButton:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.continueButton {
+  background-color: transparent;
+  color: var(--color-text-dark);
+}
+
+.continueButton:hover {
+  text-decoration: underline;
+}
+
+.emptyCart {
+  text-align: center;
+  color: var(--color-text-light);
+  margin-top: 20%;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}

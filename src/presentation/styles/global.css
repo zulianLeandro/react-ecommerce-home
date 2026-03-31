@@ -1,0 +1,52 @@
+/* Importando a fonte do Figma (Inter ou similar, assumindo Roboto/Inter pelo padrão clean) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Design Tokens baseados no Figma do Catus */
+  --color-primary: #85AFA8; /* Verde/Azul dos botões */
+  --color-primary-hover: #6C948D;
+  --color-text-dark: #333333;
+  --color-text-light: #666666;
+  --color-background: #FFFFFF;
+  --color-footer-bg: #4A4A4A;
+  --color-footer-text: #E5E5E5;
+  --color-border: #EAEAEA;
+  --color-discount-badge: #B2D3C2;
+
+  /* Espaçamentos e Tipografia */
+  --font-family-base: 'Inter', sans-serif;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-base);
+  color: var(--color-text-dark);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}

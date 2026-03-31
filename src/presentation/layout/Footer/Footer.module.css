@@ -1,0 +1,112 @@
+/* --- Seção de Newsletter --- */
+.newsletterSection {
+  background-color: #F8F9FA;
+  padding: var(--spacing-xl) var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.newsletterContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xl);
+  flex-wrap: wrap; /* Permite que quebre no mobile */
+}
+
+.newsletterText {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  font-size: 1.125rem;
+}
+
+.newsletterForm {
+  display: flex;
+  flex: 1;
+  gap: var(--spacing-sm);
+  min-width: 300px; /* Impede que os inputs fiquem minúsculos antes de quebrar a linha */
+}
+
+.input {
+  flex: 1;
+  padding: 12px var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  font-family: inherit;
+}
+
+.submitBtn {
+  background-color: var(--color-text-dark);
+  color: #fff;
+  padding: 0 var(--spacing-xl);
+  border-radius: var(--border-radius-sm);
+  font-weight: 600;
+}
+
+/* --- Seção Institucional --- */
+.mainFooter {
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  padding: 48px var(--spacing-md);
+}
+
+.footerGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr; /* Coluna da logo maior, as outras iguais */
+  gap: var(--spacing-xl);
+}
+
+.brandSection p {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  margin-top: var(--spacing-md);
+  color: #bbb;
+}
+
+.footerTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 1px solid #666;
+  padding-bottom: var(--spacing-sm);
+}
+
+.footerList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.footerList a {
+  font-size: 0.75rem;
+  color: #bbb;
+  transition: color 0.2s;
+}
+
+.footerList a:hover {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .footerGrid {
+    grid-template-columns: 1fr 1fr; /* 2 colunas no tablet */
+  }
+  .newsletterForm {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .footerGrid {
+    grid-template-columns: 1fr; /* 1 coluna no celular */
+  }
+}

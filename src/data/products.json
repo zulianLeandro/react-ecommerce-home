@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1a2b3c4d-1234-5678-9101-112131415161",
+    "name": "Cadeira estofada vermelha",
+    "description": "Aliquam congue nisl ele ac ligula convallis, luctus blandit augue.",
+    "originalPrice": 582.90,
+    "discountPercentage": 15,
+    "promotionalPrice": 238.41,
+    "imageUrl": "/assets/images/cadeira.png",
+    "category": "Móveis",
+    "rating": 4.5,
+    "reviewCount": 12
+  },
+  {
+    "id": "2b3c4d5e-2345-6789-1011-121314151617",
+    "name": "Relógio de Parede Minimalista",
+    "description": "Aliquam congue nisl ele ac ligula convallis, luctus blandit augue.",
+    "originalPrice": 582.90,
+    "discountPercentage": 23,
+    "promotionalPrice": 238.41,
+    "imageUrl": "/assets/images/relogio.png",
+    "category": "Decoração",
+    "rating": 5.0,
+    "reviewCount": 8
+  },
+  {
+    "id": "3c4d5e6f-3456-7890-1112-131415161718",
+    "name": "Kit Limpeza Design",
+    "description": "Aliquam congue nisl ele ac ligula convallis, luctus blandit augue.",
+    "originalPrice": 582.90,
+    "discountPercentage": 0,
+    "promotionalPrice": 582.90,
+    "imageUrl": "/assets/images/pá.png",
+    "category": "Utilidades",
+    "rating": 4.0,
+    "reviewCount": 24
+  },
+  {
+    "id": "4d5e6f7g-4567-8901-1213-141516171819",
+    "name": "Poltrona Cinza Conforto",
+    "description": "Aliquam congue nisl ele ac ligula convallis, luctus blandit augue.",
+    "originalPrice": 582.90,
+    "discountPercentage": 9,
+    "promotionalPrice": 238.41,
+    "imageUrl": "/assets/images/poltrona.png",
+    "category": "Móveis",
+    "rating": 4.8,
+    "reviewCount": 56
+  }
+]
