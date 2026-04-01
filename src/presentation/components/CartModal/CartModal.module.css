@@ -43,7 +43,7 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 45%; /* Metade do texto "Minha cesta" recebe a linha verde */
+  width: 45%;  
   height: 3px;
   background-color: #A3C5BD;
 }
@@ -131,8 +131,7 @@
   font-weight: 700;
   color: #A3C5BD; /* Verde primário */
 }
-
-/* Fix de UX: Botão de remover que não polui o design do Figma */
+ 
 .removeButton {
   background: none;
   border: none;

@@ -105,7 +105,6 @@
   padding: var(--spacing-sm) var(--spacing-xl);
 }
 
-/* --- MICROINTERAÇÃO: Menu Hamburguer animado para 'X' --- */
 .menuButton {
   background: none;
   border: none;
@@ -113,7 +112,6 @@
   cursor: pointer;
   margin-right: var(--spacing-xl);
   padding: 4px;
-  /* Dimensões fixas para a matemática do CSS Transform funcionar perfeitamente */
   width: 32px;
   height: 24px;
   display: flex;
@@ -132,23 +130,18 @@
   transform-origin: center;
 }
 
-/* Estado: Aberto (Transforma em X) */
 .menuButton.open span:nth-child(1) {
-  /* Desce a linha superior para o centro e rotaciona */
   transform: translateY(10.5px) rotate(45deg);
 }
 
 .menuButton.open span:nth-child(2) {
-  /* Esconde a linha do meio instantaneamente de forma suave */
   opacity: 0;
   transform: scaleX(0);
 }
 
 .menuButton.open span:nth-child(3) {
-  /* Sobe a linha inferior para o centro e rotaciona de forma invertida */
   transform: translateY(-10.5px) rotate(-45deg);
 }
-/* -------------------------------------------------------- */
 
 .navList {
   display: flex;

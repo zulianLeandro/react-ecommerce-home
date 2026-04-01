@@ -4,12 +4,11 @@
   padding: 64px var(--spacing-md);
 }
 
-/* --- O Segredo do Título (As Linhas Geométricas) --- */
 .titleContainer {
   text-align: center;
-  position: relative; /* Contexto de posicionamento para as linhas absolutas */
-  padding-bottom: 24px; /* O respiro entre o texto e a linha */
-  margin-bottom: 48px; /* O respiro entre a linha e os produtos */
+  position: relative; 
+  padding-bottom: 24px;
+  margin-bottom: 48px; 
 }
 
 .title {
@@ -19,7 +18,6 @@
   margin: 0;
 }
 
-/* 1. A linha cinza de base que cruza a tela toda */
 .titleContainer::after {
   content: "";
   position: absolute;
@@ -30,21 +28,18 @@
   background-color: #E5E5E5; 
 }
 
-/* 2. O traço verde em destaque, perfeitamente centralizado */
 .titleContainer::before {
   content: "";
   position: absolute;
   bottom: 0;
   left: 50%;
-  transform: translateX(-50%); /* Truque matemático para centralizar elementos absolutos */
-  width: 140px; /* Largura exata do destaque no Figma */
-  height: 3px; /* Mais espesso que a linha de base */
-  background-color: #A3C5BD; /* O mesmo verde da marca */
-  z-index: 1; /* Garante que fique por cima da linha cinza */
+  transform: translateX(-50%); 
+  width: 140px; 
+  height: 3px; 
+  background-color: #A3C5BD; 
+  z-index: 1; 
 }
-/* ---------------------------------------------------- */
 
-/* Grid Responsivo Inteligente: Elimina necessidade de Media Queries frágeis */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));

@@ -7,7 +7,6 @@ import styles from './ProductGrid.module.css';
 export function ProductGrid() {
   const { addToCart } = useCart();
 
-  // Garantindo a tipagem forte dos dados brutos do JSON para a interface de Domínio
   const products = productsData as Product[];
 
   return (

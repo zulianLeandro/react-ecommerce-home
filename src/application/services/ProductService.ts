@@ -1,11 +1,6 @@
 import type { Product } from '../../domain/models/Product';
 import productsData from '../../data/products.json';
-
-/**
- * Serviço de aplicação responsável por abstrair a origem dos dados.
- * Hoje lê de um JSON local, amanhã pode ser refatorado para usar fetch/axios
- * conectando a uma API REST (CQRS) sem que a UI perceba a mudança.
- */
+ 
 export class ProductService {
   /**
    * Obtém a lista de produtos simulando latência de rede.
@@ -19,6 +14,7 @@ export class ProductService {
           // Em um cenário real, aqui entraria o DTO mapper se a API divergisse do Domínio.
           const products = productsData as Product[];
           resolve(products);
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
           reject(new Error('Falha ao processar os dados dos produtos.'));
         }

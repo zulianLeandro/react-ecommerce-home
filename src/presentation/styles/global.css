@@ -1,8 +1,6 @@
-/* Importando a fonte do Figma (Inter ou similar, assumindo Roboto/Inter pelo padrão clean) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Design Tokens baseados no Figma do Catus */
   --color-primary: #85AFA8; /* Verde/Azul dos botões */
   --color-primary-hover: #6C948D;
   --color-text-dark: #333333;

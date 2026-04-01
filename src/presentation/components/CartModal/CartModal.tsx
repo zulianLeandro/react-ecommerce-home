@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useCart } from '../../../application/contexts/CartContext';
 import { formatCurrencyBRL } from '../../../application/utils/formatters';
 import styles from './CartModal.module.css';

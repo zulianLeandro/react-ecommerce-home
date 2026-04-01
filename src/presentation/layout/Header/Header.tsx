@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { User, Heart, ShoppingCart } from 'lucide-react';
 import { useCart } from '../../../application/contexts/CartContext';
 import styles from './Header.module.css';
@@ -6,10 +6,8 @@ import styles from './Header.module.css';
 export function Header() {
   const { totalItems, openCart } = useCart();
   
-  // Estado local para gerenciar a microinteração do botão de menu
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Toggle state
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -64,7 +62,7 @@ export function Header() {
             aria-expanded={isMenuOpen}
             onClick={toggleMenu}
           >
-            {/* Três spans vazios que serão manipulados pelo CSS via Transforms */}
+            {}
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>

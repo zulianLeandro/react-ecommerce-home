@@ -8,7 +8,6 @@ export function Footer() {
         <div className={styles.newsletterContainer}>
           <div className={styles.newsletterText}>
             
-            {/* SVG Ajustado: Cartinha com papel dentro fiel ao print */}
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 7V4h16v3" />
               <path d="M4 7l8 5 8-5" />

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo } from 'react';
+import { createContext, useContext, useState, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import type { Product } from '../../domain/models/Product';
 
@@ -35,9 +35,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       return [...prevItems, { product, quantity: 1 }];
     });
-    // REMOVIDO: setIsCartOpen(true); 
-    // Correção de UX: Na vitrine (Home), adicionar ao carrinho não deve sequestrar a tela. 
-    // Apenas atualiza a badge no header silenciosamente.
   };
 
   const removeFromCart = (productId: string) => {
