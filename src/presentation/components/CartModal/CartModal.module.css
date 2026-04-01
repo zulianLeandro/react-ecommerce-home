@@ -1,4 +1,3 @@
-/* Estilos com escopo isolado para o modal lateral do carrinho */
 .overlay {
   position: fixed;
   top: 0;
@@ -15,8 +14,8 @@
 
 .modal {
   width: 100%;
-  max-width: 400px;
-  background-color: var(--color-background);
+  max-width: 420px;
+  background-color: #ffffff;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -29,53 +28,69 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--spacing-lg);
-  border-bottom: 2px solid var(--color-border);
+  padding: 24px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+/* O traço verde abaixo do título */
+.titleContainer {
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.titleContainer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 45%; /* Metade do texto "Minha cesta" recebe a linha verde */
+  height: 3px;
+  background-color: #A3C5BD;
 }
 
 .title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-text-dark);
-  display: flex;
-  align-items: baseline;
-  gap: var(--spacing-sm);
+  color: #333333;
+  margin: 0;
 }
 
 .title span {
   font-size: 0.875rem;
   font-weight: 400;
-  color: var(--color-text-light);
+  color: #666666;
+  margin-left: 4px;
 }
 
 .closeButton {
   background: none;
   font-size: 1.5rem;
-  color: var(--color-text-dark);
+  color: #333333;
+  cursor: pointer;
+  border: none;
+  padding: 4px;
 }
 
 .content {
   flex: 1;
   overflow-y: auto;
-  padding: var(--spacing-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
+  padding: 0 24px;
 }
 
 .cartItem {
   display: flex;
-  gap: var(--spacing-md);
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: var(--spacing-md);
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid #E5E5E5;
+  align-items: flex-start;
 }
 
 .itemImage {
   width: 80px;
   height: 80px;
   object-fit: contain;
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius-sm);
+  border: 1px solid #E5E5E5;
+  padding: 4px;
 }
 
 .itemDetails {
@@ -85,67 +100,107 @@
 }
 
 .itemName {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.875rem;
-  color: var(--color-text-dark);
+  color: #333333;
   margin-bottom: 4px;
 }
 
-.itemPrice {
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-top: auto;
+.itemSubtitle {
+  font-size: 0.75rem;
+  color: #666666;
 }
 
-.removeButton {
-  align-self: flex-start;
-  background: none;
-  color: #dc3545;
+.itemPriceContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  min-width: 80px;
+}
+
+.originalPrice {
   font-size: 0.75rem;
-  margin-top: var(--spacing-sm);
+  color: #999999;
+  text-decoration: line-through;
+  margin-bottom: 2px;
+}
+
+.promotionalPrice {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #A3C5BD; /* Verde primário */
+}
+
+/* Fix de UX: Botão de remover que não polui o design do Figma */
+.removeButton {
+  background: none;
+  border: none;
+  color: #999999;
+  font-size: 0.65rem;
   text-decoration: underline;
+  cursor: pointer;
+  margin-top: 8px;
+  padding: 0;
+}
+
+.removeButton:hover {
+  color: #ff4d4f;
 }
 
 .footer {
-  padding: var(--spacing-lg);
-  border-top: 1px solid var(--color-border);
-  background-color: #f9f9f9;
+  padding: 24px;
 }
 
-.subtotalLine {
+.summaryRow {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.summaryLabel {
   font-weight: 700;
-  font-size: 1.125rem;
-  margin-bottom: var(--spacing-lg);
-  color: var(--color-text-dark);
+  font-size: 0.875rem;
+  color: #333333;
 }
 
 .subtotalValue {
-  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #A3C5BD;
+}
+
+.freteValue {
+  font-size: 0.875rem;
+  color: #666666;
 }
 
 .checkoutButton, .continueButton {
   width: 100%;
   padding: 16px;
-  border-radius: var(--border-radius-sm);
+  border-radius: 2px;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s;
 }
 
 .checkoutButton {
-  background-color: var(--color-primary);
-  color: white;
-  margin-bottom: var(--spacing-sm);
+  background-color: #A3C5BD;
+  color: #222222;
+  margin-top: 8px;
+  margin-bottom: 12px;
 }
 
 .checkoutButton:hover {
-  background-color: var(--color-primary-hover);
+  opacity: 0.8;
 }
 
 .continueButton {
   background-color: transparent;
-  color: var(--color-text-dark);
+  color: #333333;
 }
 
 .continueButton:hover {
@@ -154,7 +209,7 @@
 
 .emptyCart {
   text-align: center;
-  color: var(--color-text-light);
+  color: #666;
   margin-top: 20%;
 }
 

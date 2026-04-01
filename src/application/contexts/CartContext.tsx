@@ -1,5 +1,4 @@
-import { createContext, useContext, useState, useMemo } from 'react';
-// Correção 1: Importando ReactNode estritamente como tipo
+import React, { createContext, useContext, useState, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import type { Product } from '../../domain/models/Product';
 
@@ -8,7 +7,6 @@ export interface CartItem {
   quantity: number;
 }
 
-// Contrato da Interface de Estado
 interface CartContextType {
   items: CartItem[];
   totalItems: number;
@@ -37,8 +35,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       return [...prevItems, { product, quantity: 1 }];
     });
-    // Regra de UX: Abre o carrinho automaticamente ao adicionar
-    setIsCartOpen(true); 
+    // REMOVIDO: setIsCartOpen(true); 
+    // Correção de UX: Na vitrine (Home), adicionar ao carrinho não deve sequestrar a tela. 
+    // Apenas atualiza a badge no header silenciosamente.
   };
 
   const removeFromCart = (productId: string) => {
@@ -50,7 +49,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const openCart = () => setIsCartOpen(true);
   const closeCart = () => setIsCartOpen(false);
 
-  // Memoização para performance (Evita recálculos desnecessários na re-renderização do React)
   const totalItems = useMemo(() => items.reduce((total, item) => total + item.quantity, 0), [items]);
   const totalPrice = useMemo(() => items.reduce((total, item) => total + (item.product.promotionalPrice * item.quantity), 0), [items]);
 
@@ -64,8 +62,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 }
 
-// Correção 2: Desativando a regra do Fast Refresh especificamente para a exportação do Hook.
-// Mantemos a coesão do arquivo sem quebrar o Linter da pipeline de CI/CD.
 // eslint-disable-next-line react-refresh/only-export-components
 export function useCart(): CartContextType {
   const context = useContext(CartContext);

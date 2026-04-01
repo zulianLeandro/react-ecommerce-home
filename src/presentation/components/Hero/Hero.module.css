@@ -1,43 +1,58 @@
 .hero {
-  position: relative;
-  width: 100%;
-  height: 450px;
-  background-color: #e9ecef; /* Cor de fallback caso a imagem demore a carregar */
-  overflow: hidden;
+  min-height: 520px;
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.08)),
+    url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.overlay {
+  min-height: 520px;
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 
-.heroImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer, crucial para responsividade */
-  object-position: center;
+.content {
+  max-width: 460px;
+  color: var(--color-white);
 }
 
-/* Elementos visuais fakes para replicar o design do Figma sem a complexidade do JS */
-.controls {
-  position: absolute;
-  bottom: var(--spacing-md);
-  display: flex;
-  gap: 8px;
+.badge {
+  display: inline-flex;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
 }
 
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.5);
-  cursor: pointer;
+.title {
+  margin-bottom: 12px;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: var(--font-weight-bold);
 }
 
-.dotActive {
-  background-color: #ffffff;
+.description {
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 @media (max-width: 768px) {
-  .hero {
-    height: 250px; /* Reduz a altura no mobile para não ocupar a tela inteira */
+  .hero,
+  .overlay {
+    min-height: 360px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .description {
+    font-size: 14px;
   }
 }

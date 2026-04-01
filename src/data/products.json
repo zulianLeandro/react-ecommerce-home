@@ -1,12 +1,12 @@
 [
   {
     "id": "1a2b3c4d-1234-5678-9101-112131415161",
-    "name": "Cadeira estofada vermelha",
-    "description": "Aliquam congue nisl ele ac ligula convallis, luctus blandit augue.",
+    "name": "Cadeira estofada preta",
+    "description": "Linda e confortável cadeira estofada em tecido, perfeita para qualquer ambiente.",
     "originalPrice": 582.90,
     "discountPercentage": 15,
     "promotionalPrice": 238.41,
-    "imageUrl": "/assets/images/cadeira.png",
+    "imageUrl": "https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?auto=format&fit=crop&w=900&q=80",
     "category": "Móveis",
     "rating": 4.5,
     "reviewCount": 12
@@ -14,36 +14,36 @@
   {
     "id": "2b3c4d5e-2345-6789-1011-121314151617",
     "name": "Relógio de Parede Minimalista",
-    "description": "Aliquam congue nisl ele ac ligula convallis, luctus blandit augue.",
+    "description": "Relógio de parede minimalista, ideal para qualquer ambiente.",
     "originalPrice": 582.90,
     "discountPercentage": 23,
     "promotionalPrice": 238.41,
-    "imageUrl": "/assets/images/relogio.png",
+    "imageUrl": "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
     "category": "Decoração",
     "rating": 5.0,
     "reviewCount": 8
   },
   {
     "id": "3c4d5e6f-3456-7890-1112-131415161718",
-    "name": "Kit Limpeza Design",
-    "description": "Aliquam congue nisl ele ac ligula convallis, luctus blandit augue.",
+    "name": "Lençol de Algodão Branco",
+    "description": "Lindo lençol de algodão branco, macio e confortável para uma boa noite de sono.",
     "originalPrice": 582.90,
     "discountPercentage": 0,
     "promotionalPrice": 582.90,
-    "imageUrl": "/assets/images/pá.png",
-    "category": "Utilidades",
+    "imageUrl": "https://images.unsplash.com/photo-1582582621959-48d27397dc69?auto=format&fit=crop&w=900&q=80",
+    "category": "Cama e Banho",
     "rating": 4.0,
     "reviewCount": 24
   },
   {
     "id": "4d5e6f7g-4567-8901-1213-141516171819",
-    "name": "Poltrona Cinza Conforto",
-    "description": "Aliquam congue nisl ele ac ligula convallis, luctus blandit augue.",
+    "name": "Cama de Casal com Estrutura de Madeira",
+    "description": "Cama de casal com estrutura de madeira, perfeita para um bom descanso.",
     "originalPrice": 582.90,
     "discountPercentage": 9,
     "promotionalPrice": 238.41,
-    "imageUrl": "/assets/images/poltrona.png",
-    "category": "Móveis",
+    "imageUrl": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+    "category": "Cama e Banho",
     "rating": 4.8,
     "reviewCount": 56
   }

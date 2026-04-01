@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+# E-Commerce - Teste Front-end
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Desenvolvimento da vitrine do e-commerce Catus, com foco rigoroso em boas práticas de engenharia de front-end, pixel-perfect e zero-dependency styling.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologias e Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 18 + TypeScript:** Tipagem estrita (verbatimModuleSyntax) para previsibilidade e eliminação de código morto no build.
+- **Vite:** Build tool focada em performance e Hot Module Replacement.
+- **CSS Modules (Puro):** Escolhido intencionalmente no lugar de frameworks utilitários (como Tailwind) para demonstrar domínio real das especificações CSS, Grid, Flexbox e pseudo-elementos, garantindo encapsulamento sem colisão de classes.
 
-## React Compiler
+## 🏗️ Arquitetura e Decisões Técnicas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O projeto foi estruturado com inspirações em **Clean Architecture** e **Domain-Driven Design (DDD)** adaptados para o ecossistema front-end. O objetivo é garantir baixo acoplamento e alta coesão, prevendo uma futura integração com uma API real (Nível 3 do Modelo de Maturidade de Richardson).
 
-## Expanding the ESLint configuration
+- **`src/domain/`**: Contém as entidades de negócio (`Product.ts`). A UI não dita o formato do dado; o domínio dita.
+- **`src/application/`**: Regras de orquestração. 
+  - O `ProductService.ts` simula o consumo de uma API real com latência programada para testar os estados de *Loading* (Skeletons) e *Error* da UI.
+  - O `CartContext.tsx` gerencia o estado global do carrinho usando a Context API nativa, evitando o *over-engineering* de bibliotecas como Redux para um escopo que não exige tamanha complexidade.
+- **`src/presentation/`**: A camada visual, estritamente dividida entre:
+  - **Componentes Dumb:** (Ex: `ProductCard`) Apenas recebem props e emitem eventos. Não conhecem a origem dos dados.
+  - **Componentes Smart:** (Ex: `ProductGrid`) Conectam-se à camada de aplicação, gerenciam ciclo de vida (`useEffect`, `useState`) e repassam os dados.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## ✨ Destaques da Engenharia de UI
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Zero-Dependency Icons:** Nenhuma biblioteca de ícones de terceiros foi instalada. Utilização exclusiva de SVGs inline e assets nativos para otimizar o *bundle size* e garantir 100% de fidelidade ao Figma.
+2. **Engenharia de CSS:** Uso avançado de pseudo-elementos (`::before`, `::after`) para construção de elementos geométricos (como a linha bicolor dos títulos da vitrine), mantendo o DOM limpo de `<div>`s vazias.
+3. **Microinterações Aceleradas por Hardware:** Efeitos de hover nos cards (`box-shadow`, `transform: translateY`) otimizados para uso da GPU, garantindo animações a 60fps sem causar *Reflow* na página.
+4. **Resiliência de Layout:** Prevenção de quebra de grid usando `min-height` matematicamente calculado para os títulos de produtos, mantendo os botões de compra sempre alinhados na base independentemente do tamanho da string de descrição.
+5. **Acessibilidade Dinâmica (a11y):** Implementação de `aria-labels` condicionados a estados dinâmicos, WAI-ARIA no modal da cesta e bloqueio de scroll do `body` para foco restrito em diálogos abertos.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## ⚙️ Como Executar o Projeto
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone este repositório:
+```bash
+  git clone https://github.com/zulianLeandro/react-ecommerce-home.git
+``` 
+
+2. Instale as dependências:
+```bash
+  npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. Inicie o servidor de desenvolvimento:
+```bash
+  npm run dev
 ```
+  
+4. Acesse http://localhost:5173 no seu navegador.
+
+  Desenvolvido como teste técnico.

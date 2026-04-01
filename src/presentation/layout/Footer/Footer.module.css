@@ -12,23 +12,31 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-xl);
-  flex-wrap: wrap; /* Permite que quebre no mobile */
+  flex-wrap: wrap;
 }
 
 .newsletterText {
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
-  font-weight: 700;
   color: var(--color-text-dark);
   font-size: 1.125rem;
+}
+
+.newsletterText p {
+  font-weight: 400; 
+  line-height: 1.2;
+}
+
+.newsletterText strong {
+  font-weight: 800; 
 }
 
 .newsletterForm {
   display: flex;
   flex: 1;
   gap: var(--spacing-sm);
-  min-width: 300px; /* Impede que os inputs fiquem minúsculos antes de quebrar a linha */
+  min-width: 300px;
 }
 
 .input {
@@ -45,6 +53,7 @@
   padding: 0 var(--spacing-xl);
   border-radius: var(--border-radius-sm);
   font-weight: 600;
+  cursor: pointer;
 }
 
 /* --- Seção Institucional --- */
@@ -58,7 +67,7 @@
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr; /* Coluna da logo maior, as outras iguais */
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: var(--spacing-xl);
 }
 
@@ -69,13 +78,61 @@
   color: #bbb;
 }
 
+/* Ajuste Ponto 1: Ícones Sociais (Círculos Brancos) */
+.socialIcons {
+  display: flex;
+  gap: 12px;
+  margin-top: var(--spacing-lg);
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #ffffff; /* Fundo branco sólido */
+  color: var(--color-footer-bg); /* Ícone com a cor do fundo do footer (cinza escuro) */
+  border-radius: 50%;
+  transition: opacity 0.2s;
+  text-decoration: none;
+}
+
+.socialLink:hover {
+  opacity: 0.8;
+}
+
+/* Ajuste Ponto 2: Títulos com linha de duas cores */
 .footerTitle {
   font-size: 0.875rem;
   font-weight: 700;
   color: #fff;
   margin-bottom: var(--spacing-lg);
-  border-bottom: 1px solid #666;
-  padding-bottom: var(--spacing-sm);
+  position: relative;
+  padding-bottom: 12px; /* Espaço entre o texto e a linha */
+}
+
+/* Pseudo-elemento para a linha cinza completa (Background) */
+.footerTitle::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #666666; 
+}
+
+/* Pseudo-elemento para o traço verde (Destaque sobreposto) */
+.footerTitle::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px; /* Tamanho do traço verde */
+  height: 2px; /* Levemente mais espesso para destacar */
+  background-color: var(--color-primary);
+  z-index: 1; /* Garante que fique acima da linha cinza */
 }
 
 .footerList {
@@ -95,9 +152,23 @@
   color: #fff;
 }
 
+.contactBlock {
+  font-size: 0.75rem;
+  color: #bbb;
+  line-height: 1.6;
+}
+
+.contactBlock p {
+  margin-bottom: 8px;
+}
+
+.contactBlock strong {
+  color: #fff;
+}
+
 @media (max-width: 900px) {
   .footerGrid {
-    grid-template-columns: 1fr 1fr; /* 2 colunas no tablet */
+    grid-template-columns: 1fr 1fr;
   }
   .newsletterForm {
     flex-direction: column;
@@ -107,6 +178,6 @@
 
 @media (max-width: 600px) {
   .footerGrid {
-    grid-template-columns: 1fr; /* 1 coluna no celular */
+    grid-template-columns: 1fr;
   }
 }

@@ -1,78 +1,52 @@
 .section {
-  padding: var(--spacing-xl) var(--spacing-md);
   max-width: 1200px;
-  margin: 0 auto; /* Centraliza a vitrine na tela grande */
+  margin: 0 auto;
+  padding: 64px var(--spacing-md);
+}
+
+/* --- O Segredo do Título (As Linhas Geométricas) --- */
+.titleContainer {
+  text-align: center;
+  position: relative; /* Contexto de posicionamento para as linhas absolutas */
+  padding-bottom: 24px; /* O respiro entre o texto e a linha */
+  margin-bottom: 48px; /* O respiro entre a linha e os produtos */
 }
 
 .title {
-  text-align: center;
   font-size: 1.75rem;
-  font-weight: 600;
-  color: var(--color-text-dark);
-  margin-bottom: var(--spacing-xl);
+  color: #222222;
+  font-weight: 700;
+  margin: 0;
 }
 
+/* 1. A linha cinza de base que cruza a tela toda */
+.titleContainer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #E5E5E5; 
+}
+
+/* 2. O traço verde em destaque, perfeitamente centralizado */
+.titleContainer::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%); /* Truque matemático para centralizar elementos absolutos */
+  width: 140px; /* Largura exata do destaque no Figma */
+  height: 3px; /* Mais espesso que a linha de base */
+  background-color: #A3C5BD; /* O mesmo verde da marca */
+  z-index: 1; /* Garante que fique por cima da linha cinza */
+}
+/* ---------------------------------------------------- */
+
+/* Grid Responsivo Inteligente: Elimina necessidade de Media Queries frágeis */
 .grid {
   display: grid;
-  /* * A mágica da responsividade sênior: 
-   * auto-fill garante que novas colunas sejam criadas se houver espaço.
-   * minmax(250px, 1fr) garante que nenhum card seja menor que 250px, 
-   * mas pode crescer (1fr) para preencher o espaço restante. 
-   */
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: var(--spacing-lg);
-  list-style: none; /* Como usaremos uma <ul>, removemos os bullets */
-}
-
-/* --- Estilos para o estado de Carregamento (Skeleton) --- */
-.skeletonCard {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-background);
-  border-radius: var(--border-radius-sm);
-  padding: var(--spacing-md);
-  height: 400px; /* Altura aproximada do card real */
-}
-
-.skeletonImage, .skeletonText, .skeletonButton {
-  background: #eee;
-  background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
-  background-size: 200% 100%;
-  animation: 1.5s shine linear infinite;
-  border-radius: var(--border-radius-sm);
-}
-
-.skeletonImage {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  margin-bottom: var(--spacing-md);
-}
-
-.skeletonText {
-  height: 16px;
-  margin-bottom: 8px;
-  width: 100%;
-}
-
-.skeletonText:nth-child(2) {
-  width: 80%;
-}
-
-.skeletonButton {
-  height: 40px;
-  margin-top: auto;
-}
-
-@keyframes shine {
-  to {
-    background-position-x: -200%;
-  }
-}
-
-.error {
-  text-align: center;
-  color: #d9534f;
-  padding: var(--spacing-xl);
-  background-color: #fdf7f7;
-  border-radius: var(--border-radius-md);
+  gap: 24px;
 }
